@@ -1,0 +1,642 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #08090d;
+    --panel: #11131a;
+    --panel2: #171923;
+    --ink: #f4f3f8;
+    --muted: #a4a6b4;
+    --line: #292b38;
+    --violet: #8b72ff;
+    --violet2: #4b35a8;
+    --white: #fff
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Manrope, Arial, sans-serif
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+img {
+    max-width: 100%;
+    display: block
+}
+
+.mono,
+.eyebrow,
+.tag {
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase
+}
+
+.wrap {
+    width: min(1200px, 90%);
+    margin: auto
+}
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #08090deF;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line)
+}
+
+.navin {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: .08em
+}
+
+.brand img {
+    width: 270px;
+    height: 270px;
+    object-fit: contain;
+}
+
+.brand span {
+    font-size: 17px
+}
+
+.navlinks {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 12px;
+    color: #d2d0dc
+}
+
+.navlinks a:hover {
+    color: var(--violet)
+}
+
+.navcta,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 19px;
+    background: var(--violet);
+    color: #090811;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    border: 1px solid var(--violet);
+    transition: .25s
+}
+
+.navcta:hover,
+.btn:hover {
+    background: #b4a6ff;
+    transform: translateY(-2px)
+}
+
+.btn.ghost {
+    background: transparent;
+    color: white;
+    border-color: #555268
+}
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #08090d 0%, #08090de8 42%, #08090d38 100%), url('Advanced-Aerospace-CNC-Machining.jpg') center/cover
+}
+
+.hero:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--bg), transparent 30%, transparent 75%, var(--bg));
+    pointer-events: none
+}
+
+.hero .wrap {
+    position: relative;
+    z-index: 1;
+    padding: 100px 0
+}
+
+.eyebrow {
+    font-size: 10px;
+    color: #b7aaff;
+    margin-bottom: 22px
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: .98;
+    letter-spacing: -.065em;
+    max-width: 850px;
+    margin: 0 0 26px
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--violet)
+}
+
+.lead {
+    color: #c0c0cb;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 620px
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px
+}
+
+.herofoot {
+    display: flex;
+    gap: 50px;
+    margin-top: 75px;
+    color: #a5a4b2;
+    font-size: 11px
+}
+
+.herofoot strong {
+    display: block;
+    color: white;
+    font-size: 21px;
+    margin-bottom: 5px
+}
+
+.section {
+    padding: 105px 0
+}
+
+.sectionhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 42px
+}
+
+.section h2 {
+    font-size: clamp(34px, 4vw, 55px);
+    letter-spacing: -.055em;
+    line-height: 1.05;
+    margin: 12px 0
+}
+
+.sectionhead p {
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.machine {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: .3s;
+    position: relative
+}
+
+.machine:hover {
+    border-color: var(--violet);
+    transform: translateY(-5px)
+}
+
+.machine img {
+    height: 225px;
+    width: 100%;
+    object-fit: cover;
+    filter: saturate(.8);
+    transition: .5s
+}
+
+.machine:hover img {
+    transform: scale(1.035);
+    filter: saturate(1.1)
+}
+
+.machinebody {
+    padding: 24px
+}
+
+.machine .tag {
+    font-size: 9px;
+    color: var(--violet)
+}
+
+.machine h3 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin: 12px 0
+}
+
+.machine p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 62px
+}
+
+.arrow {
+    color: var(--violet);
+    font-size: 12px;
+    font-weight: 800
+}
+
+.band {
+    background: linear-gradient(115deg, #21194b, #11131a 65%);
+    border: 1px solid #43367b;
+    padding: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px
+}
+
+.band h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    max-width: 650px;
+    margin: 10px 0
+}
+
+.partners {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line)
+}
+
+.partner {
+    background: var(--panel);
+    padding: 25px;
+    min-height: 125px
+}
+
+.partner b {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px
+}
+
+.partner small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6
+}
+
+.aboutgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center
+}
+
+.aboutvisual {
+    height: 430px;
+    background: linear-gradient(0deg, #08090d55, #08090d22), url('Double_column_milling-F.png') center/cover;
+    border: 1px solid var(--line)
+}
+
+.points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 25px
+}
+
+.point {
+    padding: 18px;
+    border-left: 2px solid var(--violet);
+    background: var(--panel)
+}
+
+.point b {
+    font-size: 13px
+}
+
+.point p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6
+}
+
+.footer {
+    border-top: 1px solid var(--line);
+    padding: 55px 0 25px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+.footergrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px
+}
+
+.footer h4 {
+    color: white;
+    margin: 0 0 15px
+}
+
+.footer a {
+    display: block;
+    margin: 10px 0
+}
+
+.copyright {
+    border-top: 1px solid var(--line);
+    margin-top: 35px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between
+}
+
+.pagehero {
+    padding: 100px 0 75px;
+    background: radial-gradient(ellipse at 80% 15%, #392b7766, transparent 45%), linear-gradient(180deg, #11121a, var(--bg));
+    border-bottom: 1px solid var(--line)
+}
+
+.pagehero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    letter-spacing: -.06em;
+    line-height: 1.02;
+    max-width: 900px;
+    margin: 18px 0
+}
+
+.pagehero .lead {
+    max-width: 760px
+}
+
+.crumb {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 35px
+}
+
+.detailgrid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 55px;
+    align-items: center
+}
+
+.detailphoto {
+    height: 440px;
+    object-fit: cover;
+    width: 100%;
+    border: 1px solid var(--line)
+}
+
+.detailcopy h2 {
+    font-size: 35px;
+    letter-spacing: -.04em
+}
+
+.detailcopy p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted)
+}
+
+.specbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 25px
+}
+
+.specbar div {
+    background: var(--panel);
+    padding: 20px
+}
+
+.specbar small {
+    display: block;
+    color: var(--violet);
+    font: 10px 'DM Mono';
+    margin-bottom: 8px
+}
+
+.specbar b {
+    font-size: 12px
+}
+
+.featuregrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px
+}
+
+.feature {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 22px;
+    font-size: 13px;
+    line-height: 1.6
+}
+
+.feature:before {
+    content: '✳';
+    display: block;
+    color: var(--violet);
+    font-size: 18px;
+    margin-bottom: 12px
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px
+}
+
+.list div {
+    background: var(--panel);
+    padding: 20px 14px;
+    text-align: center;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    color: #d8d6e2
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 1px solid var(--line)
+}
+
+.contact {
+    background: #14121e;
+    border: 1px solid #3b315f;
+    padding: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px
+}
+
+.contact h2 {
+    font-size: 40px;
+    letter-spacing: -.05em;
+    margin: 8px 0
+}
+
+.mobilemenu {
+    display: none
+}
+
+@media(max-width:850px) {
+    .navlinks {
+        display: none
+    }
+
+    .mobilemenu {
+        display: block;
+        color: white;
+        background: none;
+        border: 1px solid var(--line);
+        padding: 10px
+    }
+
+    .navlinks.open {
+        display: flex;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: #0b0c12;
+        padding: 22px;
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .partners {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .detailgrid,
+    .aboutgrid {
+        grid-template-columns: 1fr
+    }
+
+    .list {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .sectionhead {
+        display: block
+    }
+
+    .hero {
+        min-height: 620px
+    }
+
+    .footergrid {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media(max-width:560px) {
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .hero h1 {
+        font-size: 49px
+    }
+
+    .herofoot {
+        gap: 20px;
+        flex-wrap: wrap
+    }
+
+    .band,
+    .contact {
+        padding: 28px;
+        display: block
+    }
+
+    .band .btn,
+    .contact .btn {
+        margin-top: 20px
+    }
+
+    .points,
+    .featuregrid,
+    .specbar {
+        grid-template-columns: 1fr
+    }
+
+    .partners {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .footergrid {
+        grid-template-columns: 1fr
+    }
+
+    .pagehero {
+        padding: 70px 0 55px
+    }
+
+    .detailphoto {
+        height: 280px
+    }
+}

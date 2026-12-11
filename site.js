@@ -1,0 +1,1 @@
+document.querySelector('.mobilemenu')?.addEventListener('click',()=>document.querySelector('.navlinks')?.classList.toggle('open'));

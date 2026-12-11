@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heavy Duty Machining Solutions | HeissTek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #403092;
+      --bg-surface: #7f70cf;
+      --bg-card: #171f28;
+      --bg-card-elevated: #1d2733;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(224, 154, 108, 0.45);
+      --accent-copper: #e09a6c;
+      --accent-copper-bright: #f5c3a1;
+      --accent-copper-dark: #9c5d36;
+      --accent-blue: #2563eb;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 48px 20px;
+    }
+
+    /* Subtle Industrial Grid Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Main Hero Card Section */
+    .machining-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      margin-bottom: 36px;
+    }
+
+    .image-container {
+      position: relative;
+      background: #090c10;
+      min-height: 400px;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.92) contrast(1.06);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .machining-hero:hover .image-container img {
+      transform: scale(1.03);
+    }
+
+    .badge-number {
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      padding-right: 20px;
+      padding-bottom: 20px;
+      z-index: 2;
+      box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .content-container {
+      padding: 44px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-elevated) 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      margin-bottom: 10px;
+    }
+
+    .content-container h1 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .description {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 30px;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .features-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent-blue);
+      border-radius: 2px;
+      margin-top: 7px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent-copper-dark), var(--accent-copper));
+      color: #0e1318;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      width: fit-content;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(224, 154, 108, 0.3);
+    }
+
+    /* Interactive Machine Breakdown Section */
+    .tech-explorer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-copper);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: rgba(224, 154, 108, 0.14);
+      border-color: var(--accent-copper);
+      color: var(--accent-copper-bright);
+    }
+
+    /* Tab Content Panel */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title-bar h3 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.45rem;
+      color: var(--accent-copper-bright);
+    }
+
+    .partner-tag {
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      color: #93c5fd;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* 3-Column Detail Grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.25s ease;
+    }
+
+    .detail-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .detail-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(224, 154, 108, 0.12);
+      color: var(--accent-copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .detail-card h4 {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .detail-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .detail-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .detail-card ul li {
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .detail-card ul li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-copper);
+      font-weight: bold;
+    }
+
+    /* Applications Strip */
+    .applications-bar {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .applications-bar strong {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .app-pill {
+      background: var(--bg-card-elevated);
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Smart Innovation Banner (Bottom) */
+    .innovation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .innovation-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .innovation-item span {
+      display: inline-block;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-copper);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .innovation-item h4 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .innovation-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .machining-hero {
+        grid-template-columns: 1fr;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .innovation-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .content-container, .tech-explorer {
+        padding: 26px 20px;
+      }
+      .innovation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Hero Overview Card -->
+    <section class="machining-hero">
+      <div class="image-container">
+        <div class="badge-number">1</div>
+        <img src="Double_column_milling-F.png" alt="Heavy Duty Gantry and Double Column Machining Centre" />
+      </div>
+
+      <div class="content-container">
+        <!--<div class="eyebrow">Category 01 // Core Machining</div>-->
+        <h1>Heavy Duty Machining Solutions</h1>
+        <p class="description">
+          Engineered for oversized, high-tolerance workpieces demanding maximum structural rigidity, heavy metal removal rates, and multi-face precision in a single setup.
+        </p>
+
+        <ul class="features-list">
+          <li>5-Axis Machining Centres (Universal and Composite)</li>
+          <li>Gantry & Portal Type Machining Centres</li>
+          <li>Double Column Machining Centres and Milling Machines</li>
+          <li>Horizontal Machining & Boring Centres</li>
+          <li>Vertical Machining Centres</li>
+        </ul>
+
+        <a href="mailto:princesahu@IBCC-india.com?subject=Enquiry%20regarding%20Heavy%20Duty%20Machining%20Solutions" class="btn-action">
+          Request Technical Consultation <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Technical Deep-Dive Explorer -->
+    <section class="tech-explorer">
+      <div class="section-header">
+        <h2>Technical Architecture & Machine Capabilities</h2>
+        <p>Select a machine configuration below to inspect its operating principle, key operational advantages, and modern technological integrations.</p>
+      </div>
+
+      <!-- Interactive Category Tabs -->
+      <div class="tabs-nav" role="tablist">
+        <button class="tab-btn active" onclick="openTab(event, 'tab-5axis')">5-Axis Machining Centres</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-gantry')">Gantry & Portal Type</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-double')">Double Column Milling</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-horizontal')">Horizontal Boring & Machining</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-vertical')">Vertical Machining Centres</button>
+      </div>
+
+      <!-- TAB 1: 5-Axis -->
+      <div id="tab-5axis" class="tab-panel active">
+        <div class="panel-title-bar">
+          <h3>5-Axis Machining Centres (Universal & Composite)</h3>
+          <span class="partner-tag">Global Partner: Vision Wide Tech</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚙</div>
+              <h4>How It Works</h4>
+            </div>
+            <p>
+              Simultaneously moves the cutting tool or workpiece across three linear axes (X, Y, Z) plus two rotational axes (A/B and C). This allows the spindle to approach complex geometries from virtually any angle without manual repositioning.
+            </p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">★</div>
+              <h4>Key Advantages</h4>
+            </div>
+            <ul>
+              <li><strong>Single-Setup Accuracy:</strong> Eliminates cumulative errors caused by re-clamping heavy parts.</li>
+              <li><strong>Shorter Tooling:</strong> Tilting the head allows shorter, more rigid cutters, reducing vibration and improving surface finish.</li>
+              <li><strong>Faster Cycle Times:</strong> Cuts complex contours and undercuts in one continuous pass.</li>
+            </ul>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚡</div>
+              <h4>Latest Technology</h4>
+            </div>
+            <ul>
+              <li><strong>Direct-Drive Torque Motors:</strong> Zero-backlash rotary heads for high-speed contouring.</li>
+              <li><strong>RTCP (Rotation Tool Center Point):</strong> Real-time CNC kinematic compensation for sub-micron accuracy.</li>
+              <li><strong>Composite Turn-Mill Heads:</strong> Combines heavy turning and 5-axis milling in one machine.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="applications-bar">
+          <strong>Key Industries:</strong>
+          <span class="app-pill">Aerospace Impellers & Blisks</span>
+          <span class="app-pill">Precision Die & Mold</span>
+          <span class="app-pill">Defense Components</span>
+          <span class="app-pill">Turbine Blades</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: Gantry & Portal -->
+      <div id="tab-gantry" class="tab-panel">
+        <div class="panel-title-bar">
+          <h3>Gantry & Portal Type Machining Centres</h3>
+          <span class="partner-tag">Global Partner: Vision Wide Tech</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚙</div>
+              <h4>How It Works</h4>
+            </div>
+            <p>
+              Features an overhead bridge (gantry) supported on both sides by elevated side walls or columns. Either the bridge moves along fixed bedways (moving-gantry) or the worktable travels beneath a stationary bridge, creating a massive, ultra-stable machining envelope.
+            </p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">★</div>
+              <h4>Key Advantages</h4>
+            </div>
+            <ul>
+              <li><strong>Extreme Workpiece Capacity:</strong> Handles extra-long and multi-ton parts without table overhang deflection.</li>
+              <li><strong>Symmetrical Load Distribution:</strong> Dual-side support absorbs heavy cutting forces evenly.</li>
+              <li><strong>Multi-Face Machining:</strong> Automatic attachment heads enable top, side, and angled milling in one clamping.</li>
+            </ul>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚡</div>
+              <h4>Latest Technology</h4>
+            </div>
+            <ul>
+              <li><strong>Dual-Synchronized Linear Scales:</strong> Dual X-axis drives prevent gantry yawing during high-speed rapids.</li>
+              <li><strong>Automatic Head Changers (AAC):</strong> Swaps between vertical, right-angle, and universal heads automatically.</li>
+              <li><strong>Thermal Symmetry Design:</strong> Active cooling jackets keep spindle and ballscrew temperatures constant.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="applications-bar">
+          <strong>Key Industries:</strong>
+          <span class="app-pill">Wind Energy Hubs & Nacelles</span>
+          <span class="app-pill">Railway & Locomotive Frames</span>
+          <span class="app-pill">Shipbuilding Engines</span>
+          <span class="app-pill">Large Structural Plates</span>
+        </div>
+      </div>
+
+      <!-- TAB 3: Double Column -->
+      <div id="tab-double" class="tab-panel">
+        <div class="panel-title-bar">
+          <h3>Double Column Machining Centres & Milling Machines</h3>
+          <span class="partner-tag">Global Partner: Vision Wide Tech</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚙</div>
+              <h4>How It Works</h4>
+            </div>
+            <p>
+              Replaces the traditional C-frame structure with a closed-loop portal arch made of two heavy Meehanite cast-iron columns and a rigid crossrail. The spindle head travels horizontally along the crossrail while the worktable moves longitudinally along the base.
+            </p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">★</div>
+              <h4>Key Advantages</h4>
+            </div>
+            <ul>
+              <li><strong>Zero C-Frame Deflection:</strong> Closed arch design eliminates bending moments during aggressive roughing.</li>
+              <li><strong>Superior Vibration Damping:</strong> Heavy ribbed box-way and roller-guide construction absorbs chatter.</li>
+              <li><strong>High Table Load Capacity:</strong> Supports massive molds and castings weighing several tons.</li>
+            </ul>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚡</div>
+              <h4>Latest Technology</h4>
+            </div>
+            <ul>
+              <li><strong>2-Step Geared High-Torque Spindles:</strong> Delivers massive low-RPM torque for tough alloy steels and titanium.</li>
+              <li><strong>Step-Ladder Crossrail Design:</strong> Staggered guideways maximize bending resistance against deep cuts.</li>
+              <li><strong>Hydraulic Counterbalance Systems:</strong> Ensures smooth Z-axis acceleration and deceleration.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="applications-bar">
+          <strong>Key Industries:</strong>
+          <span class="app-pill">Automotive Stamping Dies</span>
+          <span class="app-pill">Heavy Construction Equipment</span>
+          <span class="app-pill">Plastic Injection Molds</span>
+          <span class="app-pill">Machine Tool Bases</span>
+        </div>
+      </div>
+
+      <!-- TAB 4: Horizontal Machining & Boring -->
+      <div id="tab-horizontal" class="tab-panel">
+        <div class="panel-title-bar">
+          <h3>Horizontal Machining & Boring Centres</h3>
+          <span class="partner-tag">Global Partner: Vision Wide / Juxin</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚙</div>
+              <h4>How It Works</h4>
+            </div>
+            <p>
+              Orients the cutting spindle horizontally parallel to the worktable, paired with a full 360° indexing rotary pallet (B-axis) and an extendable boring quill (W-axis) for deep internal bore alignment.
+            </p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">★</div>
+              <h4>Key Advantages</h4>
+            </div>
+            <ul>
+              <li><strong>Gravity-Assisted Chip Evacuation:</strong> Metal chips fall naturally away from the workpiece, preventing recutting.</li>
+              <li><strong>4-Sided Tombstone Machining:</strong> B-axis rotary table exposes all four sides of large housings in one cycle.</li>
+              <li><strong>Deep Line-Boring Precision:</strong> Extendable quill reaches deep inside gearbox and engine blocks.</li>
+            </ul>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚡</div>
+              <h4>Latest Technology</h4>
+            </div>
+            <ul>
+              <li><strong>Automatic Pallet Changers (APC):</strong> Allows operators to load the next part while machining runs nonstop.</li>
+              <li><strong>High-Pressure Through-Spindle Coolant (70 Bar):</strong> Flushes chips from deep blind holes effortlessly.</li>
+              <li><strong>In-Process Laser Tool Breakage & Touch Probing:</strong> Automated datum verification and wear compensation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="applications-bar">
+          <strong>Key Industries:</strong>
+          <span class="app-pill">Gearbox & Transmission Housings</span>
+          <span class="app-pill">Valve Bodies & Pump Casings</span>
+          <span class="app-pill">Earthmoving Axles</span>
+          <span class="app-pill">Hydraulic Manifolds</span>
+        </div>
+      </div>
+
+      <!-- TAB 5: Vertical Machining -->
+      <div id="tab-vertical" class="tab-panel">
+        <div class="panel-title-bar">
+          <h3>Vertical Machining Centres (VMC)</h3>
+          <span class="partner-tag">Global Partner: Vision Wide / Juxin</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚙</div>
+              <h4>How It Works</h4>
+            </div>
+            <p>
+              Features a vertically oriented spindle that moves along the Z-axis above a precision X-Y cross-sliding worktable, providing clear operator visibility and fast setup for prismatic components.
+            </p>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">★</div>
+              <h4>Key Advantages</h4>
+            </div>
+            <ul>
+              <li><strong>Compact Shop-Floor Footprint:</strong> High productivity per square meter of factory floor space.</li>
+              <li><strong>Easy Fixturing & Visibility:</strong> Gravity holds parts flat on the table for straightforward clamping.</li>
+              <li><strong>High Versatility:</strong> Ideal for rapid prototyping, batch production, drilling, tapping, and precision pocket milling.</li>
+            </ul>
+          </div>
+          <div class="detail-card">
+            <div class="detail-card-header">
+              <div class="detail-icon">⚡</div>
+              <h4>Latest Technology</h4>
+            </div>
+            <ul>
+              <li><strong>Direct-Drive Inline Spindles (12,000–24,000 RPM):</strong> Eliminates belt vibration for mirror surface finishes.</li>
+              <li><strong>High-Speed Arm-Type ATC:</strong> Tool-to-tool change times under 1.5 seconds.</li>
+              <li><strong>AI Look-Ahead CNC Control:</strong> Smooths high-feed toolpaths for faster mold and die finishing.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="applications-bar">
+          <strong>Key Industries:</strong>
+          <span class="app-pill">Precision Automotive Parts</span>
+          <span class="app-pill">General Engineering & Job Shops</span>
+          <span class="app-pill">Medical & Electronics Tooling</span>
+          <span class="app-pill">Fixtures & Jigs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Platform New Technologies Banner -->
+    <section class="tech-explorer" style="margin-bottom: 0;">
+      <div class="section-header">
+        <h2>Next-Gen Smart Machining Technologies Included</h2>
+        <p>Every HeissTek heavy-duty machine platform can be configured with modern Industry 4.0 intelligence.</p>
+      </div>
+
+      <div class="innovation-grid">
+        <div class="innovation-item">
+          <span>01 // THERMAL CONTROL</span>
+          <h4>AI Thermal Displacement Compensation</h4>
+          <p>Multi-point temperature sensors monitor spindle and casting expansion in real time, automatically adjusting axis offsets to hold micron tolerances across 24/7 shifts.</p>
+        </div>
+        <div class="innovation-item">
+          <span>02 // PREDICTIVE HEALTH</span>
+          <h4>Spindle Vibration & Load Monitoring</h4>
+          <p>Integrated accelerometers detect abnormal chatter or bearing wear before tool breakage occurs, automatically optimizing feed rates on the fly.</p>
+        </div>
+        <div class="innovation-item">
+          <span>03 // DIGITAL TWIN</span>
+          <h4>3D Anti-Collision Simulation</h4>
+          <p>Real-time kinematic verification simulates G-code paths against actual fixture and head geometries to eliminate costly crash risks.</p>
+        </div>
+        <div class="innovation-item">
+          <span>04 // SMART CONNECTIVITY</span>
+          <h4>IIoT & MTConnect / OPC-UA Ready</h4>
+          <p>Seamless dashboard integration tracks OEE, power consumption, spindle utilization, and preventive maintenance schedules across your plant.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function openTab(evt, tabId) {
+      // Hide all tab panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Remove active class from all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Show selected panel and highlight button
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
